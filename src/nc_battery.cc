@@ -136,6 +136,9 @@ void NCBatteryLabel::updateBattery()
 
 void NCBatteryLabel::onDarkModeChanged(bool enabled)
 {
+    if (enabled == dark_mode_enabled)
+        return;
+
     dark_mode_enabled = enabled;
     dark_mode_changed = true;
     updateBattery();

@@ -396,6 +396,8 @@ extern "C" __attribute__((visibility("default"))) void _nc_set_header_clock(Read
     if (!QObject::connect(_this, SIGNAL(darkModeChangedSignal()), nc, SLOT(onDarkModeChanged()), Qt::UniqueConnection)) {
         nh_log("Connect to ReadingView::darkModeChangedSignal() failed");
     }
+    // The signal only fires on changes, so sync the initial state manually
+    nc->onDarkModeChanged();
     nc->reading_view = _this;
 
     SelectionController* sc = nullptr;
